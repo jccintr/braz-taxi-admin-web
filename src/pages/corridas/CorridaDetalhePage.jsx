@@ -10,6 +10,7 @@ import { errorMessage } from '../../api/client';
 import Card from '../../components/ui/Card';
 import Avatar from '../../components/ui/Avatar';
 import Stars from '../../components/ui/Stars';
+import Placa from '../../components/ui/Placa';
 import ConfirmModal from '../../components/ui/ConfirmModal';
 import { ErrorState, Loading } from '../../components/ui/States';
 import { DEFAULT_CENTER, originIcon, destinationIcon, hasPos, toLatLng } from '../../components/map/mapKit';
@@ -168,9 +169,7 @@ export default function CorridaDetalhePage() {
                   <p className="font-semibold text-text">{ride.veiculo.modelo}</p>
                   <p className="text-sm text-text-soft">{ride.veiculo.cor}</p>
                 </div>
-                {ride.veiculo.placa && (
-                  <span className="rounded-md border-2 border-text bg-surface px-2.5 py-1 font-display text-lg font-semibold uppercase tracking-widest text-text">{ride.veiculo.placa}</span>
-                )}
+                <Placa placa={ride.veiculo.placa} />
               </div>
             </Card>
           )}

@@ -10,6 +10,7 @@ import { useLive } from '../../context/LiveContext';
 import Card from '../../components/ui/Card';
 import Avatar from '../../components/ui/Avatar';
 import Stars from '../../components/ui/Stars';
+import Placa from '../../components/ui/Placa';
 import ToneBadge from '../../components/ui/ToneBadge';
 import ConfirmModal from '../../components/ui/ConfirmModal';
 import { ErrorState, Loading } from '../../components/ui/States';
@@ -111,7 +112,7 @@ export default function MotoristaDetalhePage() {
             {d.veiculo?.modelo ? (
               <div className="flex items-center justify-between gap-3">
                 <div><p className="font-semibold text-text">{d.veiculo.modelo}</p><p className="text-sm text-text-soft">{d.veiculo.cor}</p></div>
-                {d.veiculo.placa && <span className="rounded-md border-2 border-text px-2.5 py-1 font-display text-lg font-semibold uppercase tracking-widest text-text">{d.veiculo.placa}</span>}
+                <Placa placa={d.veiculo.placa} />
               </div>
             ) : <p className="text-sm text-text-soft">Não informado.</p>}
           </Card>

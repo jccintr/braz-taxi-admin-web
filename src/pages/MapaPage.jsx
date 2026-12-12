@@ -9,6 +9,7 @@ import { DEFAULT_CENTER, driverIcon, pendingIcon, acceptedIcon, hasPos, toLatLng
 import { ThemedTiles, FitBounds, FlyTo } from '../components/map/MapParts';
 import Avatar from '../components/ui/Avatar';
 import { formatTime, timeAgo } from '../lib/format';
+import { formatarPlaca } from '../lib/placa';
 
 const LAYERS = [
   { key: 'drivers', label: 'Motoristas', dot: 'bg-success' },
@@ -100,7 +101,7 @@ export default function MapaPage() {
             {drivers.map((d) => (
               <Row key={d._id} onClick={() => focus(d._id, toLatLng(d.position))} active={target?.id === d._id}
                 avatar={<Avatar src={d.avatar} name={d.name} size="size-8" online />}
-                title={d.name} subtitle={[d.veiculo?.modelo, d.veiculo?.cor, d.veiculo?.placa].filter(Boolean).join(' · ') || 'Veículo não informado'} />
+                title={d.name} subtitle={[d.veiculo?.modelo, d.veiculo?.cor, d.veiculo?.placa && formatarPlaca(d.veiculo.placa)].filter(Boolean).join(' · ') || 'Veículo não informado'} />
             ))}
           </Section>
         </div>
@@ -133,7 +134,7 @@ export default function MapaPage() {
             <Marker key={d._id} position={toLatLng(d.position)} icon={driverIcon} ref={(m) => { markers.current[d._id] = m; }}>
               <Popup>
                 <b>{d.name}</b><br />
-                {[d.veiculo?.modelo, d.veiculo?.cor].filter(Boolean).join(' ')}{d.veiculo?.placa ? ` · ${d.veiculo.placa}` : ''}<br />
+                {[d.veiculo?.modelo, d.veiculo?.cor].filter(Boolean).join(' ')}{d.veiculo?.placa ? ` · ${formatarPlaca(d.veiculo.placa)}` : ''}<br />
                 <Link to={`/motoristas/${d._id}`}>Ver motorista →</Link>
               </Popup>
             </Marker>

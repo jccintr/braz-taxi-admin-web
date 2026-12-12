@@ -10,6 +10,8 @@ import Field from '../../components/ui/Field';
 import PasswordInput from '../../components/ui/PasswordInput';
 import LoadingButton from '../../components/ui/LoadingButton';
 import { ErrorState, Loading } from '../../components/ui/States';
+import Placa from '../../components/ui/Placa';
+import { tipoPlaca } from '../../lib/placa';
 
 const EMPTY = { name: '', email: '', password: '', password2: '', telefone: '', doc: '', ativo: true, veiculo: { modelo: '', cor: '', placa: '' }, pix: { favorecido: '', chave: '' } };
 const onlyDigits = (s) => s.replace(/\D/g, '');
@@ -154,6 +156,12 @@ export default function MotoristaFormPage() {
           <Field id="cor" label="Cor" error={errors.cor}>{input('veiculo.cor', { placeholder: 'Ex.: Prata' })}</Field>
           <Field id="placa" label="Placa" error={errors.placa}>{input('veiculo.placa', { placeholder: 'ABC1D23', className: '[&_input]:uppercase', maxLength: 8 })}</Field>
         </div>
+        {tipoPlaca(form.veiculo?.placa) && (
+          <div className="mt-4 flex items-center gap-3">
+            <Placa placa={form.veiculo?.placa} />
+            <span className="text-sm text-text-soft">Assim o passageiro vê o carro no app.</span>
+          </div>
+        )}
       </Card>
 
       <Card title="Pix para repasse">
